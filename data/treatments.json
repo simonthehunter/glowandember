@@ -58,30 +58,6 @@
       "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/DQBKGQBP4F4GAXXTVXMFQIN2"
     }
   ],
-  "LIPS": [
-    {
-      "id": "AL3UHSWWGMQFF3HM6AYID7M7",
-      "name": "Lip Wax",
-      "price": 5,
-      "duration": 15,
-      "badge": "Delicate Wax",
-      "detail": "Quick, gentle removal of hair from the upper lip.",
-      "summary": "Quick, delicate hair removal along the upper lip line for smooth, clear skin using soothing, sensitive hot wax.",
-      "featured": false,
-      "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/AL3UHSWWGMQFF3HM6AYID7M7"
-    },
-    {
-      "id": "YHHTKV3BMX2IUG3ZVZSVKS5P",
-      "name": "Chin Wax",
-      "price": 5,
-      "duration": 15,
-      "badge": "Delicate Wax",
-      "detail": "Gentle removal of unwanted hair from the chin area",
-      "summary": "Smooth, precise hair removal along the chin line using gentle, sensitive hot wax with botanical post-wax care.",
-      "featured": false,
-      "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/YHHTKV3BMX2IUG3ZVZSVKS5P"
-    }
-  ],
   "COMBOS": [
     {
       "id": "IHZXJJZUT355SIRMZOGUJLL5",
@@ -104,6 +80,32 @@
       "summary": "Hybrid Brows with a Korean lash lift and tint for defined brows and lifted, tinted lashes.",
       "featured": true,
       "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/6SK2K26NU2S4ROB365JV5IG3"
+    }
+  ],
+  "TREATMENTS": [
+    {
+      "id": "2AENT2GCOZSIPK33JVETZPPU",
+      "name": "Wax & Tint",
+      "price": 18,
+      "duration": 30,
+      "badge": "Essential",
+      "detail": "Tidy, Tint  & Define",
+      "summary": "Tidy, Tint  & Define",
+      "featured": false,
+      "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/2AENT2GCOZSIPK33JVETZPPU"
+    }
+  ],
+  "LIPS": [
+    {
+      "id": "X5J36S3TUIP7E4GVEFSOOWOX",
+      "name": "Brow Wax, Tint, Lip & Chin Wax",
+      "price": 25,
+      "duration": 45,
+      "badge": "Essential",
+      "detail": "45 mins tailored treatment",
+      "summary": "Brows Tidy, Tint  & Define plus gentle removal of unwanted hair from the lip and chin area",
+      "featured": false,
+      "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/X5J36S3TUIP7E4GVEFSOOWOX"
     }
   ]
 }
