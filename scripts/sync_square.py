@@ -369,8 +369,25 @@ def parse_catalog(catalog_objects):
             if variations and not active_vars:
                 continue
 
-            cat_id = item_data.get("category_id")
-            square_cat = categories.get(cat_id, "")
+            # Square Catalog API v2 uses `categories` list and/or `reporting_category`
+            # on newer items, while older items may only have legacy `category_id`.
+            cat_ids = [
+                c.get("id")
+                for c in (item_data.get("categories") or [])
+                if isinstance(c, dict) and c.get("id")
+            ]
+            reporting_cat = (item_data.get("reporting_category") or {}).get("id")
+            if reporting_cat and reporting_cat not in cat_ids:
+                cat_ids.append(reporting_cat)
+            legacy_cat = item_data.get("category_id")
+            if legacy_cat and legacy_cat not in cat_ids:
+                cat_ids.append(legacy_cat)
+
+            square_cat = ""
+            for cid in cat_ids:
+                if cid in categories and categories[cid]:
+                    square_cat = categories[cid]
+                    break
 
             raw_name = item_data.get("name", "").strip()
             name = sanitize_brand_text(raw_name)
