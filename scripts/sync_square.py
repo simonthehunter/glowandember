@@ -242,7 +242,7 @@ def fetch_square_catalog(token: str):
     cursor = None
 
     while True:
-        url = f"{SQUARE_API_URL}?types=ITEM,CATEGORY"
+        url = f"{SQUARE_API_URL}?types=ITEM,CATEGORY,MODIFIER_LIST"
         if cursor:
             url += f"&cursor={cursor}"
 
@@ -328,21 +328,65 @@ def get_mock_catalog():
         {"type": "ITEM", "id": "YHHTKV3BMX2IUG3ZVZSVKS5P", "item_data": {
             "name": "Chin Wax", "category_id": "cat_lips",
             "variations": [{"item_variation_data": {"price_money": {"amount": 500}, "service_duration": 900000}}]
+        }},
+        # Modifier Lists (Add-Ons)
+        {"type": "MODIFIER_LIST", "id": "MX4XBLNTJIDJVGVDCDDAKZPT", "modifier_list_data": {
+            "name": "ADD-ONS",
+            "selection_type": "MULTIPLE",
+            "modifiers": [
+                {"type": "MODIFIER", "id": "ABBXRT6VKUIACXOM54MM5W2H", "modifier_data": {
+                    "name": "Lip Wax", "price_money": {"amount": 500, "currency": "GBP"}, "ordinal": 0
+                }},
+                {"type": "MODIFIER", "id": "ERODXGSVJLZJOZOEPEFF5OAM", "modifier_data": {
+                    "name": "Chin Wax", "price_money": {"amount": 500, "currency": "GBP"}, "ordinal": 1
+                }}
+            ]
         }}
     ]
 
 
 def parse_catalog(catalog_objects):
     categories = {}
+    modifier_lists_by_id = {}
+    used_modifier_list_ids = set()
     items_by_cat = {}
 
     for obj in catalog_objects:
         if obj.get("is_deleted"):
             continue
-        if obj.get("type") == "CATEGORY":
+        obj_type = obj.get("type")
+        if obj_type == "CATEGORY":
             cat_data = obj.get("category_data", {})
             name = sanitize_brand_text(cat_data.get("name", "").strip())
             categories[obj["id"]] = name
+        elif obj_type == "MODIFIER_LIST":
+            ml_data = obj.get("modifier_list_data", {})
+            ml_name = sanitize_brand_text(ml_data.get("name", "").strip()) or "ADD-ONS"
+            modifiers = []
+            for m in ml_data.get("modifiers", []):
+                if m.get("is_deleted"):
+                    continue
+                m_data = m.get("modifier_data", {})
+                if m_data.get("hidden_from_customer"):
+                    continue
+                m_name = sanitize_brand_text(m_data.get("name", "").strip())
+                if not m_name:
+                    continue
+                price_money = m_data.get("price_money") or {}
+                m_price = int((price_money.get("amount", 0) or 0) // 100)
+                modifiers.append({
+                    "id": m.get("id", ""),
+                    "name": m_name,
+                    "price": m_price,
+                    "ordinal": m_data.get("ordinal", 99)
+                })
+            modifiers.sort(key=lambda x: x["ordinal"])
+            if modifiers:
+                modifier_lists_by_id[obj["id"]] = {
+                    "id": obj["id"],
+                    "name": ml_name,
+                    "modifiers": modifiers
+                }
 
     for obj in catalog_objects:
         if obj.get("is_deleted"):
@@ -444,9 +488,23 @@ def parse_catalog(catalog_objects):
 
             items_by_cat.setdefault(target_cat, []).append(treatment)
 
+            # Track modifier lists enabled on active items
+            for ml_info in (item_data.get("modifier_list_info") or []):
+                if ml_info.get("enabled", True) is False:
+                    continue
+                ml_id = ml_info.get("modifier_list_id")
+                if ml_id and ml_id in modifier_lists_by_id:
+                    used_modifier_list_ids.add(ml_id)
+
     # Sort treatments within each category according to physical menu order
     for cat in items_by_cat:
         items_by_cat[cat].sort(key=lambda t: ITEM_ORDER.get(t["name"], 99))
+
+    # Preserve only modifier lists attached to at least one active item
+    active_modifier_lists = [
+        ml for ml_id, ml in modifier_lists_by_id.items()
+        if ml_id in used_modifier_list_ids
+    ]
 
     print(f"[INFO] Parsed {sum(len(v) for v in items_by_cat.values())} treatments across {len(items_by_cat)} categories:")
     for cat, items in items_by_cat.items():
@@ -454,7 +512,13 @@ def parse_catalog(catalog_objects):
         for t in items:
             print(f"    • {t['name']} — £{t['price']} ({t['duration']} mins)")
 
-    return items_by_cat
+    if active_modifier_lists:
+        for ml in active_modifier_lists:
+            print(f"  [MODIFIERS: {ml['name']}] ({len(ml['modifiers'])} add-ons)")
+            for m in ml["modifiers"]:
+                print(f"    + {m['name']} — +£{m['price']}")
+
+    return items_by_cat, active_modifier_lists
 
 
 def sort_categories(cat_names):
@@ -466,7 +530,7 @@ def sort_categories(cat_names):
     return sorted(cat_names, key=sort_key)
 
 
-def generate_html_cards(items_by_cat) -> str:
+def generate_html_cards(items_by_cat, modifier_lists=None) -> str:
     ordered_cats = sort_categories(items_by_cat.keys())
     lines = []
 
@@ -530,6 +594,32 @@ def generate_html_cards(items_by_cat) -> str:
         lines.append('      </div>')
         lines.append('')
 
+    if modifier_lists:
+        for ml in modifier_lists:
+            ml_name = ml["name"]
+            ml_slug = re.sub(r'[^a-z0-9]+', '-', ml_name.lower()).strip('-') or "add-ons"
+            lines.append(f'      <!-- {ml_name.upper()} -->')
+            lines.append(f'      <div class="treatment-group" id="group-{ml_slug}">')
+            lines.append('        <div class="menu-category-header">')
+            lines.append('          <span class="category-rule"></span>')
+            lines.append(f'          <h3 class="category-title">{html.escape(ml_name, quote=False)}</h3>')
+            lines.append('          <span class="category-rule right"></span>')
+            lines.append('        </div>')
+            lines.append('')
+            lines.append('        <div class="addons-banner">')
+            lines.append('          <p class="addons-intro">Optional extras &mdash; select when booking your treatment</p>')
+            lines.append('          <div class="addons-grid">')
+            for mod in ml["modifiers"]:
+                mod_name_escaped = html.escape(mod["name"], quote=False)
+                lines.append('            <div class="addon-item">')
+                lines.append(f'              <span class="addon-name">{mod_name_escaped}</span>')
+                lines.append(f'              <span class="addon-price">+&pound;{mod["price"]}</span>')
+                lines.append('            </div>')
+            lines.append('          </div>')
+            lines.append('        </div>')
+            lines.append('      </div>')
+            lines.append('')
+
     return "\n".join(lines).rstrip()
 
 
@@ -587,8 +677,8 @@ def main():
         print("[INFO] Defaulting to MOCK mode for dry-run verification.")
         raw_objects = get_mock_catalog()
 
-    items_by_cat = parse_catalog(raw_objects)
-    html_markup = generate_html_cards(items_by_cat)
+    items_by_cat, active_modifier_lists = parse_catalog(raw_objects)
+    html_markup = generate_html_cards(items_by_cat, active_modifier_lists)
 
     if args.dry_run:
         print("\n--- GENERATED HTML PREVIEW ---\n")
@@ -597,8 +687,12 @@ def main():
         return
 
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
+    audit_payload = {
+        "categories": items_by_cat,
+        "addons": active_modifier_lists
+    }
     with open(DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(items_by_cat, f, indent=2, ensure_ascii=False)
+        json.dump(audit_payload, f, indent=2, ensure_ascii=False)
     print(f"[OK] Saved catalog audit cache to {DATA_FILE}")
 
     inject_into_html(HTML_FILE, html_markup)

@@ -686,6 +686,62 @@ body {
   transform: translateX(3px);
 }
 
+/* Add-Ons Banner */
+.addons-banner {
+  background: #FFFFFF;
+  border: 1px solid rgba(193, 127, 68, 0.25);
+  border-radius: 18px;
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.addons-intro {
+  font-size: 0.85rem;
+  color: var(--color-restoration-muted);
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.02em;
+}
+
+.addons-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.addon-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-width: 210px;
+  padding: 0.85rem 1.25rem;
+  background: var(--color-substrate);
+  border: 1px solid rgba(45, 63, 51, 0.12);
+  border-radius: 12px;
+  transition: var(--transition);
+}
+
+.addon-item:hover {
+  border-color: rgba(193, 127, 68, 0.45);
+  transform: translateY(-1px);
+}
+
+.addon-name {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--color-restoration);
+}
+
+.addon-price {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-radiance);
+  letter-spacing: 0.02em;
+}
+
 /* Student Banner & Items */
 .student-banner {
   background: #FFFFFF;
