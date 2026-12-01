@@ -1,107 +1,129 @@
 {
-  "BROWS": [
+  "categories": {
+    "BROWS": [
+      {
+        "id": "C6OTZGF4HB6M44FPARPLXUAU",
+        "name": "Signature Brows",
+        "price": 25,
+        "duration": 45,
+        "badge": "Signature Treatment",
+        "detail": "Mapping, Shaping, Wax & Tint",
+        "summary": "Our full brow service: mapping, shaping, wax and tint for a balanced, polished finish that suits your face.",
+        "featured": true,
+        "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/C6OTZGF4HB6M44FPARPLXUAU"
+      },
+      {
+        "id": "3QYQI2DONVO6WEXAK7STBQ5B",
+        "name": "Brow Lamination",
+        "price": 35,
+        "duration": 60,
+        "badge": "Trending",
+        "detail": "Wax, Tint & Sculpt",
+        "summary": "A semi-permanent treatment that smooths, lifts and sets unruly or sparse brow hairs into a fuller, fluffy brow shape. Results last 4-6 weeks. Includes a custom tint and brow wax.",
+        "featured": true,
+        "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/3QYQI2DONVO6WEXAK7STBQ5B"
+      },
+      {
+        "id": "3K2IR7E7Q6Y5QMMN5V556GP2",
+        "name": "Hybrid Brows",
+        "price": 28,
+        "duration": 60,
+        "badge": "Precision Stain",
+        "detail": "Precision Wax, Hybrid Stain & Shape",
+        "summary": "Hybrid brows follow similar shaping steps to a standard brow, but upgrade the colour to a hybrid stain, creating a fuller, makeup-like finish.",
+        "featured": false,
+        "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/3K2IR7E7Q6Y5QMMN5V556GP2"
+      },
+      {
+        "id": "2AENT2GCOZSIPK33JVETZPPU",
+        "name": "Wax & Tint",
+        "price": 18,
+        "duration": 30,
+        "badge": "Essential",
+        "detail": "Tidy, Tint  & Define",
+        "summary": "Tidy, Tint  & Define",
+        "featured": false,
+        "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/2AENT2GCOZSIPK33JVETZPPU"
+      }
+    ],
+    "LASHES": [
+      {
+        "id": "P5TIG5BXLDG54LQUTZASJKFS",
+        "name": "Eyelash Tint",
+        "price": 15,
+        "duration": 30,
+        "badge": "Lash Enhancement",
+        "detail": "Glossy Deep Pigment Tinting",
+        "summary": "A semi-permanent tint that darkens your natural lashes for a fuller look without mascara.",
+        "featured": false,
+        "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/P5TIG5BXLDG54LQUTZASJKFS"
+      },
+      {
+        "id": "DQBKGQBP4F4GAXXTVXMFQIN2",
+        "name": "Korean Lash Lift & Tint",
+        "price": 45,
+        "duration": 90,
+        "badge": "Keratin Infusion",
+        "detail": "Nourishing Keratin Lift & Deep Tint",
+        "summary": "A Korean lash lift is a modern, gentle treatment that curls, lifts and nourishes your natural lashes from the root - no extensions or harsh perming chemicals. The result is a more noticeable, wide-eyed lift, finished with a tint for added depth.",
+        "featured": true,
+        "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/DQBKGQBP4F4GAXXTVXMFQIN2"
+      }
+    ],
+    "COMBOS": [
+      {
+        "id": "IHZXJJZUT355SIRMZOGUJLL5",
+        "name": "Brow Lamination & Korean Lash Lift & Tint",
+        "price": 75,
+        "duration": 105,
+        "badge": "Premier Duo",
+        "detail": "Full Brow Lamination + Korean Keratin Lash Lift & Tint",
+        "summary": "Brow lamination (wax, tint and sculpt) paired with a Korean lash lift and tint. Our most complete brow and lash combination.",
+        "featured": true,
+        "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/IHZXJJZUT355SIRMZOGUJLL5"
+      },
+      {
+        "id": "6SK2K26NU2S4ROB365JV5IG3",
+        "name": "Hybrid Brows & Korean Lash Lift & Tint",
+        "price": 70,
+        "duration": 105,
+        "badge": "Ultimate Defined",
+        "detail": "Hybrid Stain Brows + Korean Keratin Lash Lift & Tint",
+        "summary": "Hybrid Brows with a Korean lash lift and tint for defined brows and lifted, tinted lashes.",
+        "featured": true,
+        "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/6SK2K26NU2S4ROB365JV5IG3"
+      },
+      {
+        "id": "X5J36S3TUIP7E4GVEFSOOWOX",
+        "name": "Brow Wax, Tint, Lip & Chin Wax",
+        "price": 25,
+        "duration": 45,
+        "badge": "Essential",
+        "detail": "45 mins tailored treatment",
+        "summary": "Brows Tidy, Tint  & Define plus gentle removal of unwanted hair from the lip and chin area",
+        "featured": true,
+        "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/X5J36S3TUIP7E4GVEFSOOWOX"
+      }
+    ]
+  },
+  "addons": [
     {
-      "id": "C6OTZGF4HB6M44FPARPLXUAU",
-      "name": "Signature Brows",
-      "price": 25,
-      "duration": 45,
-      "badge": "Signature Treatment",
-      "detail": "Mapping, Shaping, Wax & Tint",
-      "summary": "Our full brow service: mapping, shaping, wax and tint for a balanced, polished finish that suits your face.",
-      "featured": true,
-      "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/C6OTZGF4HB6M44FPARPLXUAU"
-    },
-    {
-      "id": "3QYQI2DONVO6WEXAK7STBQ5B",
-      "name": "Brow Lamination",
-      "price": 35,
-      "duration": 60,
-      "badge": "Trending",
-      "detail": "Wax, Tint & Sculpt",
-      "summary": "A semi-permanent treatment that smooths, lifts and sets unruly or sparse brow hairs into a fuller, fluffy brow shape. Results last 4-6 weeks. Includes a custom tint and brow wax.",
-      "featured": true,
-      "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/3QYQI2DONVO6WEXAK7STBQ5B"
-    },
-    {
-      "id": "3K2IR7E7Q6Y5QMMN5V556GP2",
-      "name": "Hybrid Brows",
-      "price": 28,
-      "duration": 60,
-      "badge": "Precision Stain",
-      "detail": "Precision Wax, Hybrid Stain & Shape",
-      "summary": "Hybrid brows follow similar shaping steps to a standard brow, but upgrade the colour to a hybrid stain, creating a fuller, makeup-like finish.",
-      "featured": false,
-      "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/3K2IR7E7Q6Y5QMMN5V556GP2"
-    },
-    {
-      "id": "2AENT2GCOZSIPK33JVETZPPU",
-      "name": "Wax & Tint",
-      "price": 18,
-      "duration": 30,
-      "badge": "Essential",
-      "detail": "Tidy, Tint  & Define",
-      "summary": "Tidy, Tint  & Define",
-      "featured": false,
-      "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/2AENT2GCOZSIPK33JVETZPPU"
-    }
-  ],
-  "LASHES": [
-    {
-      "id": "P5TIG5BXLDG54LQUTZASJKFS",
-      "name": "Eyelash Tint",
-      "price": 15,
-      "duration": 30,
-      "badge": "Lash Enhancement",
-      "detail": "Glossy Deep Pigment Tinting",
-      "summary": "A semi-permanent tint that darkens your natural lashes for a fuller look without mascara.",
-      "featured": false,
-      "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/P5TIG5BXLDG54LQUTZASJKFS"
-    },
-    {
-      "id": "DQBKGQBP4F4GAXXTVXMFQIN2",
-      "name": "Korean Lash Lift & Tint",
-      "price": 45,
-      "duration": 90,
-      "badge": "Keratin Infusion",
-      "detail": "Nourishing Keratin Lift & Deep Tint",
-      "summary": "A Korean lash lift is a modern, gentle treatment that curls, lifts and nourishes your natural lashes from the root - no extensions or harsh perming chemicals. The result is a more noticeable, wide-eyed lift, finished with a tint for added depth.",
-      "featured": true,
-      "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/DQBKGQBP4F4GAXXTVXMFQIN2"
-    }
-  ],
-  "COMBOS": [
-    {
-      "id": "IHZXJJZUT355SIRMZOGUJLL5",
-      "name": "Brow Lamination & Korean Lash Lift & Tint",
-      "price": 75,
-      "duration": 105,
-      "badge": "Premier Duo",
-      "detail": "Full Brow Lamination + Korean Keratin Lash Lift & Tint",
-      "summary": "Brow lamination (wax, tint and sculpt) paired with a Korean lash lift and tint. Our most complete brow and lash combination.",
-      "featured": true,
-      "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/IHZXJJZUT355SIRMZOGUJLL5"
-    },
-    {
-      "id": "6SK2K26NU2S4ROB365JV5IG3",
-      "name": "Hybrid Brows & Korean Lash Lift & Tint",
-      "price": 70,
-      "duration": 105,
-      "badge": "Ultimate Defined",
-      "detail": "Hybrid Stain Brows + Korean Keratin Lash Lift & Tint",
-      "summary": "Hybrid Brows with a Korean lash lift and tint for defined brows and lifted, tinted lashes.",
-      "featured": true,
-      "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/6SK2K26NU2S4ROB365JV5IG3"
-    },
-    {
-      "id": "X5J36S3TUIP7E4GVEFSOOWOX",
-      "name": "Brow Wax, Tint, Lip & Chin Wax",
-      "price": 25,
-      "duration": 45,
-      "badge": "Essential",
-      "detail": "45 mins tailored treatment",
-      "summary": "Brows Tidy, Tint  & Define plus gentle removal of unwanted hair from the lip and chin area",
-      "featured": true,
-      "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/X5J36S3TUIP7E4GVEFSOOWOX"
+      "id": "MX4XBLNTJIDJVGVDCDDAKZPT",
+      "name": "ADD-ONS",
+      "modifiers": [
+        {
+          "id": "ABBXRT6VKUIACXOM54MM5W2H",
+          "name": "Lip Wax",
+          "price": 5,
+          "ordinal": 0
+        },
+        {
+          "id": "ERODXGSVJLZJOZOEPEFF5OAM",
+          "name": "Chin Wax",
+          "price": 5,
+          "ordinal": 1
+        }
+      ]
     }
   ]
 }
