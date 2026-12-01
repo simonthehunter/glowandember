@@ -32,6 +32,17 @@
       "summary": "Hybrid brows follow similar shaping steps to a standard brow, but upgrade the colour to a hybrid stain, creating a fuller, makeup-like finish.",
       "featured": false,
       "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/3K2IR7E7Q6Y5QMMN5V556GP2"
+    },
+    {
+      "id": "2AENT2GCOZSIPK33JVETZPPU",
+      "name": "Wax & Tint",
+      "price": 18,
+      "duration": 30,
+      "badge": "Essential",
+      "detail": "Tidy, Tint  & Define",
+      "summary": "Tidy, Tint  & Define",
+      "featured": false,
+      "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/2AENT2GCOZSIPK33JVETZPPU"
     }
   ],
   "LASHES": [
@@ -80,22 +91,7 @@
       "summary": "Hybrid Brows with a Korean lash lift and tint for defined brows and lifted, tinted lashes.",
       "featured": true,
       "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/6SK2K26NU2S4ROB365JV5IG3"
-    }
-  ],
-  "TREATMENTS": [
-    {
-      "id": "2AENT2GCOZSIPK33JVETZPPU",
-      "name": "Wax & Tint",
-      "price": 18,
-      "duration": 30,
-      "badge": "Essential",
-      "detail": "Tidy, Tint  & Define",
-      "summary": "Tidy, Tint  & Define",
-      "featured": false,
-      "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/2AENT2GCOZSIPK33JVETZPPU"
-    }
-  ],
-  "LIPS": [
+    },
     {
       "id": "X5J36S3TUIP7E4GVEFSOOWOX",
       "name": "Brow Wax, Tint, Lip & Chin Wax",
@@ -104,7 +100,7 @@
       "badge": "Essential",
       "detail": "45 mins tailored treatment",
       "summary": "Brows Tidy, Tint  & Define plus gentle removal of unwanted hair from the lip and chin area",
-      "featured": false,
+      "featured": true,
       "booking_url": "https://book.squareup.com/appointments/unrrg0p1qt4ar1/location/LW9BHZQ4T5VW6/services/X5J36S3TUIP7E4GVEFSOOWOX"
     }
   ]
